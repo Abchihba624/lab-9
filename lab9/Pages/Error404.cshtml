@@ -1,0 +1,18 @@
+﻿@page "/error"
+@using Microsoft.AspNetCore.Diagnostics
+@model ErrorModel
+@{
+    var exceptionHandler = HttpContext.Features.Get<IExceptionHandlerFeature>();
+    var message = exceptionHandler?.Error.Message ?? "Неизвестная ошибка";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ошибка</title>
+</head>
+<body>
+    <h2>Произошла ошибка</h2>
+    <p>Описание: @message</p>
+    <a href="/">На главную</a>
+</body>
+</html>
